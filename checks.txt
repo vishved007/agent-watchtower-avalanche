@@ -1,0 +1,21 @@
+✔ public IDs and exact config only (1.404655ms)
+✔ decimal arithmetic (0.376869ms)
+✔ usdc four scenarios (3.243905ms)
+✔ usdt four scenarios (2.762461ms)
+✔ boundary and accounting (2.540571ms)
+✔ wrong network halts (1.813111ms)
+✔ stale and future (0.42423ms)
+✔ reject malformed ABI and wrong decimals (0.266616ms)
+✔ reorg (0.923211ms)
+✔ reject arbitrary writes and approval (0.930983ms)
+✔ RPC constraints (2.010985ms)
+✔ invalid RPC envelope (0.284632ms)
+✔ CSP hash and fixed endpoint (5.81379ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 349.106815

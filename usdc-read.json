@@ -1,0 +1,25 @@
+{
+  "source": "Public RPC read",
+  "id": 43114,
+  "name": "Avalanche C-Chain",
+  "asset": "USDC",
+  "url": "https://api.avax.network/ext/bc/C/rpc",
+  "token": "0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e",
+  "owner": "0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e",
+  "spender": "0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e",
+  "limits": {
+    "gas": "0.001",
+    "reserve": "100",
+    "cap": "50"
+  },
+  "block": "103434877",
+  "hash": "0xd108e76e64ef854d22d570f6abb53e56b08379a5bdb01f7a5d69cab963948ffe",
+  "blockUTC": "2026-12-18T07:04:26.000Z",
+  "nativeAmount": "0",
+  "tokenAmount": "0",
+  "allowance": "0",
+  "alerts": [
+    "AVAX below reserve",
+    "USDC below reserve"
+  ]
+}

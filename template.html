@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.avax.network/ext/bc/C/rpc; style-src 'unsafe-inline'; script-src 'sha256-__HASH__'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Watchtower</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important} body{background:#f7f4f0;margin:0;color:#142f31;font:16px/1.48 system-ui,sans-serif}
+main{max-width:972px;margin:0 auto;padding:20px 22px}header,.line,.controls{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+h1{letter-spacing:-1.5px;font-size:clamp(30px,5vw,43px);margin:5px 0 6px;line-height:1.1}p{margin:8px 0}
+small,.sub,summary{font-size:14px;color:#476063}.upper{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;font-weight:bold}
+section{padding:18px 22px;border:1px solid #cedcd6;border-radius:18px;background:white;margin:18px 0}
+.top{padding:5px 0} #result{background:#322638;color:#f9fffa;border:0}#result .sub,#source{color:#f9e1d9}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.metrics{margin:14px 0 10px;padding:12px 0;border-block:1px solid #395558}
+strong{display:block;font-size:clamp(23px,4vw,31px);overflow-wrap:anywhere;margin-top:5px;line-height:1.25}
+#status{color:#112f32;background:#dfefea;border-radius:6px;padding:4px 10px;font-size:14px;font-weight:750}
+[data-tone=risk] #status{background:#ffcd79}[data-tone=error] #status{background:#ffc0aa}[data-tone=ok] #status{background:#88e3bf}
+ul{list-style-type:square;padding-left:20px;margin:14px 0}li::marker{color:#ffcf8b}
+label{font-size:14px;font-weight:650;display:block} input,select,button{font:inherit;padding:12px;border-radius:9px}
+input,select{width:100%;border:1px solid #acbfb9;background:white;color:inherit;margin-top:6px;font-weight:450;font-size:16px}
+:focus-visible{outline:3px solid #d69531;outline-offset:2px}button{cursor:pointer;font-weight:680;background:#cdeee1;border:0;color:#322638}button:disabled{opacity:.65}
+.primary{background:#ab3037;color:white}.quiet{background:transparent;text-decoration:underline}
+.controls{justify-content:flex-start;margin-top:16px}.gap{margin-top:16px}#addresses{border-left:3px solid #eaac53;padding-left:14px}
+code{font-size:13px;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:620}
+@media(max-width:615px){main{padding:18px 14px}section{padding:18px 16px}.grid{grid-template-columns:1fr;gap:10px}.metrics>div{display:flex;justify-content:space-between;align-items:center;gap:14px;min-width:0}strong{margin-top:0;text-align:right}.controls{gap:5px}.line{gap:8px}.upper{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="upper">Avalanche C-Chain &nbsp; / &nbsp; Read only</div><h1>Agent Watchtower</h1></div><button id="clear" class="quiet">Clear &amp; reset</button></header>
+<p class="sub">Check one address and one spender. No wallet connection, signature or transaction.</p>
+<div class="grid duo top">
+<label>Network<select id="chain"><option value="usdc">Avalanche C-Chain · USDC</option><option value="usdt">Avalanche C-Chain · USDt</option></select></label>
+<label>Data source<select id="mode"><option value="risk">Demo · Low reserves</option><option value="clear">Demo · Within limits</option><option value="over">Demo · Above cap</option><option value="error">Demo · Outage</option><option value="live">Read · Public RPC</option></select></label>
+</div>
+<section id="result" aria-live="polite">
+<div class="line"><span class="upper" id="source"></span><span id="status">Ready</span></div>
+<div class="grid metrics">
+<div><span class="sub">AVAX for gas</span><strong id="eth">—</strong></div>
+<div><span class="sub" id="token">Token</span><strong id="asset">—</strong></div>
+<div><span class="sub">Spender allowance</span><strong id="approved">—</strong></div>
+</div>
+<ul id="notes"></ul><div id="detail" class="sub"></div>
+</section>
+<section>
+<div id="addresses" hidden>
+<b>Public addresses only. Never enter secrets.</b>
+<p class="sub">A live check shares these addresses and your network metadata with the selected RPC provider. Confirm the chain and addresses yourself. No checksum check.</p>
+<div class="grid duo"><label>Owner<input id="owner" placeholder="0x… public address" spellcheck="false" autocomplete="off" autocapitalize="none"></label>
+<label>Spender to check<input id="spender" placeholder="0x… public contract" spellcheck="false" autocomplete="off" autocapitalize="none"></label></div>
+<p class="sub">A watch runs only while this page stays visible. Switching tabs or a read failure stops it.</p>
+</div>
+<div class="grid">
+<label>AVAX minimum<input id="gas" value="0.001" inputmode="decimal" autocomplete="off"></label>
+<label>Token minimum<input id="reserve" value="100" inputmode="decimal" autocomplete="off"></label>
+<label>Allowance cap in tokens<input id="cap" value="50" inputmode="decimal" autocomplete="off"></label>
+</div>
+<div class="controls"><button class="primary" id="run">Run simulation</button><button id="watch" hidden>Watch every 2 min</button></div>
+<p class="sub gap">Limits are editable examples. A low AVAX warning uses a fixed threshold. This tool cannot revoke approvals or discover other spenders.</p>
+<details><summary>Inspect the selected source</summary><p>Token contract<br><code id="contract"></code></p><p>Public endpoint<br><code id="endpoint"></code></p><p class="sub">Static browser reader. The companion Node tool uses the same direct RPC reader. Verify material decisions independently.</p></details>
+</section>
+</main>
+<script>__APP__</script>
+</body></html>
